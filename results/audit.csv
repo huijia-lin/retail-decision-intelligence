@@ -1,0 +1,14 @@
+,table,rows,columns,exact_duplicates,null_keys,duplicate_keys
+0,brands,37,3,0,0,0
+1,categories,36,3,0,0,0
+2,customers,3157,13,0,0,0
+3,date_dim,1095,12,0,0,0
+4,districts,35,3,0,0,0
+5,items,420016,11,0,0,0
+6,products,342,12,0,0,0
+7,promotions,45,9,0,0,0
+8,regions,8,3,0,0,0
+9,returns,8762,10,0,0,0
+10,stores,16,8,0,0,0
+11,suppliers,20,5,0,0,0
+12,transactions,164968,10,0,0,0

@@ -1,0 +1,52 @@
+{
+  "source": "https://huggingface.co/datasets/SDataPro/maycee-retail-dataset",
+  "synthetic": true,
+  "input_sha256": {
+    "brands/train-0.parquet": "b933fd52493633e09f064f0b9640602b5bacaa1c38dc586f2ada3047c9f593a2",
+    "categories/train-0.parquet": "8697931e8046229b586c349374b5256ac0c0ed20bb8432d95d9c9ab7d756886d",
+    "customers/train-0.parquet": "2a90804dd9a537e6fc40131544ec097d402b3d0021ea4b4c045aba0a3504ec95",
+    "date_dim/train-0.parquet": "2b1de7913bb94737e01abd7fbd6ce71260963d8cb97f2dc28a7c374c88d146c4",
+    "districts/train-0.parquet": "235cd41521199b7ef95d1cf0b7445b36b2c141dfabbe43011ae97e0d4b4672ec",
+    "items/train-00000.parquet": "42e07549d883d7677e7be0d774d9e841910e3fa438d8184d7ed08770983d11d7",
+    "products/train-0.parquet": "0263a6de3305212480f5b0a4e7b8541f6ca9a21da29b2489da10d3f84180e587",
+    "promotions/train-0.parquet": "dd17f6ca3ce2c04f995153554c973e36cbf9f91a418b2d661bc3371bb2b9782f",
+    "regions/train-0.parquet": "944763649270743c556ecc151a653649c400153a71ae00ed2542aeb238251b81",
+    "returns/train-00000.parquet": "e5b03793d226c242ca1e03458a9d4e9a9ac99351a0d02ed7f499825e2e43a785",
+    "stores/train-0.parquet": "ee027dc6f61d6f11b2c123765fa7717767c01b6da37bfc19ec505ac1c04fe0e1",
+    "suppliers/train-0.parquet": "ef0f4b5ff45a58e24ef95dd2e179192454b59370c97d84c703989eb826bcc75f",
+    "transactions/train-00000.parquet": "ba3d4b6c51b499b9776fe4ec08b128e7db050fc3359ef6134f73e2aca3679fb3"
+  },
+  "reader": "pyarrow",
+  "rows": 598537,
+  "orders": 164968,
+  "lines": 420016,
+  "customers": 3139,
+  "anonymous_orders": 33532,
+  "sales": 120708096.68,
+  "profit": 69853023.67,
+  "refunds": 1657952.83,
+  "net_sales": 119050143.85,
+  "discounts": 7823833.3100000005,
+  "promoted_lines": 104966,
+  "over_return_lines": 130,
+  "return_lag_p95": 29.0,
+  "churn": {
+    "train_rows": 41517,
+    "test_rows": 2936,
+    "train_rate": 0.22280029867283282,
+    "test_rate": 0.19856948228882834,
+    "roc_auc": 0.5063205323812016,
+    "average_precision": 0.1988366228586198,
+    "brier": 0.1598728739759804,
+    "baseline_brier": 0.15972677545501038,
+    "top_decile_rate": 0.17406143344709898
+  },
+  "demand": {
+    "train_days": 977,
+    "test_days": 90,
+    "mae": 28.661591586155208,
+    "naive_mae": 33.58888888888889,
+    "rmse": 49.179580070765205,
+    "naive_rmse": 59.161079548410314
+  }
+}

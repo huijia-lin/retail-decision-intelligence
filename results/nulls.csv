@@ -1,0 +1,17 @@
+,table,field,missing,pct
+0,categories,parent_category_id,6,16.666666666666668
+1,customers,phone,520,16.471333544504276
+2,customers,address,1,0.031675641431738996
+3,customers,city,1,0.031675641431738996
+4,customers,country,1,0.031675641431738996
+5,customers,loyalty_tier,1,0.031675641431738996
+6,customers,age_group,1,0.031675641431738996
+7,customers,income_level,1,0.031675641431738996
+8,customers,marital_status,1,0.031675641431738996
+9,customers,created_at,1,0.031675641431738996
+10,date_dim,event_tag,1086,99.17808219178082
+11,items,promotion_id,315050,75.00904727438954
+12,products,color,119,34.7953216374269
+13,products,size,59,17.251461988304094
+14,promotions,applies_to_value,15,33.333333333333336
+15,returns,reason_code,396,4.519516092216389
