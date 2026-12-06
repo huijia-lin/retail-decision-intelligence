@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retailiq_lakehouse"
+version = "0.1.0"
+description = "RetailIQ Spark and Delta Lake pipelines"
+requires-python = ">=3.12"
+
+[project.scripts]
+retailiq-unity-catalog = "retailiq_lakehouse.unity_catalog:main"
+
+[tool.setuptools]
+packages = ["retailiq_lakehouse"]

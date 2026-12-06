@@ -1,0 +1,58 @@
+bundle:
+  name: retailiq
+  databricks_cli_version: '>= 0.245.0'
+
+artifacts:
+  retailiq_wheel:
+    type: whl
+    path: .
+    build: python -m build --wheel
+    dynamic_version: true
+
+# The job consumes the built artifact and reads its inputs from a Unity Catalog volume.
+sync:
+  exclude:
+    - '**'
+
+variables:
+  target_catalog:
+    description: Existing destination Unity Catalog catalog
+  source_root:
+    description: Volume path containing data-source.json and data/<table>/<shard>.parquet
+  node_type_id:
+    description: An allowed worker node type for the target workspace
+  snapshot_prefix:
+    description: Lowercase prefix for snapshot schemas
+    default: retailiq
+
+resources:
+  jobs:
+    bootstrap_snapshot:
+      name: RetailIQ full snapshot
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: build_snapshot
+          timeout_seconds: 3600
+          max_retries: 0
+          new_cluster:
+            spark_version: 17.3.x-scala2.13
+            node_type_id: ${var.node_type_id}
+            data_security_mode: USER_ISOLATION
+            num_workers: 1
+          python_wheel_task:
+            package_name: retailiq_lakehouse
+            entry_point: retailiq-unity-catalog
+            parameters:
+              - --data
+              - ${var.source_root}
+              - --catalog
+              - ${var.target_catalog}
+              - --snapshot-id
+              - "${var.snapshot_prefix}_{{job.run_id}}"
+          libraries:
+            - whl: ./dist/*.whl
+
+targets:
+  dev:
+    mode: development
+    default: true

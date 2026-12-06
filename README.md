@@ -26,6 +26,12 @@ All monetary values are in source currency units. The data contains 598,537 rows
 3. **Analyze.** Aggregate sales, margin, and promotion comparisons by department and store region. Estimate repeat purchase by first-observed-purchase cohort. Summarize 3,139 identified buyers using four exploratory K-means clusters on log-transformed, standardized recency, frequency, and net spend.
 4. **Evaluate and report.** Use chronological holdouts and simple baselines. The CLI and Jupyter notebook share the same Python implementation. Outputs are aggregate CSVs, Matplotlib figures, and a JSON metrics file.
 
+## Local Delta Lake pipeline
+
+The PySpark pipeline ingests all 13 pinned Parquet tables into Bronze and reconciles item and order facts in Silver. Gold publishes date, product, and store dimensions, a sale-line fact, and daily KPIs overall and by department and store region. Delta MERGE applies new and corrected refunds to the affected sales and their original sale dates. Each snapshot records input checksums and table lineage. See the [lakehouse runbook](docs/lakehouse.md) for the model, batch manifests, and local recovery.
+
+The [Databricks deployment runbook](docs/databricks.md) covers the development bundle for full snapshots in Unity Catalog managed Delta tables.
+
 ## Model evaluation
 
 | Task | Holdout | Model and baseline | Decision |

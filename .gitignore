@@ -31,6 +31,8 @@ dist/
 .env
 .env.*
 .aws/
+.databricks/
+.databrickscfg
 .ssh/
 *.pem
 *.key
