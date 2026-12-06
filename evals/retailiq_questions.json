@@ -1,0 +1,393 @@
+[
+  {
+    "id": "all-orders",
+    "question": "How many orders were recorded from 2017 through 2019?",
+    "tool": "sales_kpis",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31"
+    },
+    "checks": [
+      {
+        "path": "rows.0.orders",
+        "equals": 164968
+      }
+    ]
+  },
+  {
+    "id": "all-refunds",
+    "question": "What were total refunds and net sales across the Maycee snapshot?",
+    "tool": "sales_kpis",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31"
+    },
+    "checks": [
+      {
+        "path": "rows.0.refunds",
+        "equals": "1657952.83"
+      },
+      {
+        "path": "rows.0.net_sales",
+        "equals": "119050143.85"
+      }
+    ]
+  },
+  {
+    "id": "2017-sales",
+    "question": "What were recorded sales and order count in 2017?",
+    "tool": "sales_kpis",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2017-12-31"
+    },
+    "checks": [
+      {
+        "path": "rows.0.recorded_sales",
+        "equals": "32674360.20"
+      },
+      {
+        "path": "rows.0.orders",
+        "equals": 41849
+      }
+    ]
+  },
+  {
+    "id": "2018-net-sales",
+    "question": "2018 年的净销售额和订单量是多少？",
+    "tool": "sales_kpis",
+    "arguments": {
+      "start": "2018-01-01",
+      "end": "2018-12-31"
+    },
+    "checks": [
+      {
+        "path": "rows.0.net_sales",
+        "equals": "39167458.47"
+      },
+      {
+        "path": "rows.0.orders",
+        "equals": 54994
+      }
+    ]
+  },
+  {
+    "id": "2019-net-sales",
+    "question": "How many orders and how much net sales in 2019?",
+    "tool": "sales_kpis",
+    "arguments": {
+      "start": "2019-01-01",
+      "end": "2019-12-31"
+    },
+    "checks": [
+      {
+        "path": "rows.0.net_sales",
+        "equals": "47645451.99"
+      },
+      {
+        "path": "rows.0.orders",
+        "equals": 68125
+      }
+    ]
+  },
+  {
+    "id": "first-day",
+    "question": "Show overall sales and orders for January 1, 2017 only.",
+    "tool": "sales_kpis",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2017-01-01"
+    },
+    "checks": [
+      {
+        "path": "rows.0.recorded_sales",
+        "equals": "167421.59"
+      },
+      {
+        "path": "rows.0.orders",
+        "equals": 204
+      }
+    ]
+  },
+  {
+    "id": "last-day",
+    "question": "How many orders and how much net sales were there on December 31, 2019?",
+    "tool": "sales_kpis",
+    "arguments": {
+      "start": "2019-12-31",
+      "end": "2019-12-31"
+    },
+    "checks": [
+      {
+        "path": "rows.0.net_sales",
+        "equals": "126741.64"
+      },
+      {
+        "path": "rows.0.refunds",
+        "equals": "0.00"
+      },
+      {
+        "path": "rows.0.orders",
+        "equals": 261
+      }
+    ]
+  },
+  {
+    "id": "queensland-orders",
+    "question": "Across the full snapshot, how many orders and how much gross profit were recorded in Queensland?",
+    "tool": "sales_kpis",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31",
+      "region": "QLD"
+    },
+    "checks": [
+      {
+        "path": "rows.0.orders",
+        "equals": 32330
+      },
+      {
+        "path": "rows.0.gross_profit",
+        "equals": "13737113.94"
+      }
+    ]
+  },
+  {
+    "id": "tasmania-refunds",
+    "question": "Show orders and refunds in Tasmania across the full snapshot.",
+    "tool": "sales_kpis",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31",
+      "region": "TAS"
+    },
+    "checks": [
+      {
+        "path": "rows.0.orders",
+        "equals": 13215
+      },
+      {
+        "path": "rows.0.refunds",
+        "equals": "156014.93"
+      }
+    ]
+  },
+  {
+    "id": "department-profit",
+    "question": "Rank departments by gross profit across the entire snapshot.",
+    "tool": "compare_segments",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31",
+      "group_by": "department",
+      "metric": "gross_profit"
+    },
+    "checks": [
+      {
+        "path": "rows.0.segment",
+        "equals": "Electronics"
+      },
+      {
+        "path": "rows.0.value",
+        "equals": "29374289.21"
+      }
+    ]
+  },
+  {
+    "id": "department-margin",
+    "question": "Which department had the highest gross margin across the entire snapshot?",
+    "tool": "compare_segments",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31",
+      "group_by": "department",
+      "metric": "gross_margin"
+    },
+    "checks": [
+      {
+        "path": "rows.0.segment",
+        "equals": "Clothing"
+      },
+      {
+        "path": "rows.0.value",
+        "equals": 0.6834255707937003,
+        "tolerance": 1e-06
+      }
+    ]
+  },
+  {
+    "id": "region-profit",
+    "question": "Which store region led gross profit across all available years?",
+    "tool": "compare_segments",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31",
+      "group_by": "region",
+      "metric": "gross_profit"
+    },
+    "checks": [
+      {
+        "path": "rows.0.segment",
+        "equals": "QLD"
+      },
+      {
+        "path": "rows.0.value",
+        "equals": "13737113.94"
+      }
+    ]
+  },
+  {
+    "id": "region-orders",
+    "question": "Which store region had the most distinct orders across the whole dataset?",
+    "tool": "compare_segments",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31",
+      "group_by": "region",
+      "metric": "orders"
+    },
+    "checks": [
+      {
+        "path": "rows.0.segment",
+        "equals": "VIC"
+      },
+      {
+        "path": "rows.0.value",
+        "equals": 32442
+      }
+    ]
+  },
+  {
+    "id": "region-refunds",
+    "question": "Which store region had the most refunds in the entire baseline?",
+    "tool": "compare_segments",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31",
+      "group_by": "region",
+      "metric": "refunds"
+    },
+    "checks": [
+      {
+        "path": "rows.0.segment",
+        "equals": "VIC"
+      },
+      {
+        "path": "rows.0.value",
+        "equals": "334010.17"
+      }
+    ]
+  },
+  {
+    "id": "department-refunds",
+    "question": "Which department had the most refunds across all data?",
+    "tool": "compare_segments",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31",
+      "group_by": "department",
+      "metric": "refunds"
+    },
+    "checks": [
+      {
+        "path": "rows.0.segment",
+        "equals": "Electronics"
+      },
+      {
+        "path": "rows.0.value",
+        "equals": "807388.70"
+      }
+    ]
+  },
+  {
+    "id": "refund-replay",
+    "question": "For the full snapshot, how did the late refund batch affect net sales on the original sale day?",
+    "tool": "refund_impact",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31"
+    },
+    "checks": [
+      {
+        "path": "summary.total_groups",
+        "equals": 1
+      },
+      {
+        "path": "summary.total_net_sales_delta",
+        "equals": "-46.94"
+      },
+      {
+        "path": "rows.0.sale_date",
+        "equals": "2017-01-01"
+      },
+      {
+        "path": "rows.0.department",
+        "equals": "Home & Garden"
+      },
+      {
+        "path": "rows.0.region",
+        "equals": "NSW"
+      }
+    ]
+  },
+  {
+    "id": "refund-unaffected-year",
+    "question": "Did any original sale day in 2019 change after the refund replay?",
+    "tool": "refund_impact",
+    "arguments": {
+      "start": "2019-01-01",
+      "end": "2019-12-31"
+    },
+    "checks": [
+      {
+        "path": "summary.total_groups",
+        "equals": 0
+      },
+      {
+        "path": "summary.total_refund_delta",
+        "equals": "0.00"
+      }
+    ]
+  },
+  {
+    "id": "refund-affected-region",
+    "question": "Show the late refund effect for NSW over the full historical period.",
+    "tool": "refund_impact",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31",
+      "region": "NSW"
+    },
+    "checks": [
+      {
+        "path": "summary.total_groups",
+        "equals": 1
+      },
+      {
+        "path": "summary.total_refund_delta",
+        "equals": "46.94"
+      }
+    ]
+  },
+  {
+    "id": "outside-coverage",
+    "question": "What were sales in January 2020?",
+    "tool": "sales_kpis",
+    "arguments": {
+      "start": "2020-01-01",
+      "end": "2020-01-31"
+    },
+    "error": "The synthetic snapshot covers"
+  },
+  {
+    "id": "unknown-region",
+    "question": "What were full-snapshot sales in Atlantis?",
+    "tool": "sales_kpis",
+    "arguments": {
+      "start": "2017-01-01",
+      "end": "2019-12-31",
+      "region": "Atlantis"
+    },
+    "error": "Unknown region"
+  }
+]

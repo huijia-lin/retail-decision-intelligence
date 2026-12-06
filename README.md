@@ -32,6 +32,10 @@ The PySpark pipeline ingests all 13 pinned Parquet tables into Bronze and reconc
 
 The [Databricks deployment runbook](docs/databricks.md) covers the development bundle for full snapshots in Unity Catalog managed Delta tables.
 
+## RetailIQ Analysis Assistant
+
+The local assistant answers questions against Gold tables, ranks sales segments, and replays late refunds. Sample questions work without an API key. See the [assistant runbook](docs/assistant.md) for the demo, free-form OpenAI mode, and the 20-question evaluation.
+
 ## Model evaluation
 
 | Task | Holdout | Model and baseline | Decision |

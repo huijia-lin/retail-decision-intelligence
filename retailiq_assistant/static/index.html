@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>RetailIQ · Analysis Assistant</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar">
+      <header class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div><b>RetailIQ</b><small>Decision Intelligence</small></div></header>
+      <section class="snapshot" aria-labelledby="snapshot-title">
+        <h2 id="snapshot-title">Data snapshot</h2>
+        <strong>Maycee Retail</strong>
+        <span id="data-period">Loading coverage…</span>
+        <p>Synthetic data · Gold layer</p>
+      </section>
+      <section class="samples" aria-labelledby="samples-title">
+        <h2 id="samples-title">Sample questions</h2>
+        <nav id="presets" aria-label="Sample questions"></nav>
+      </section>
+      <div class="sidebar-end"><span class="status-dot" aria-hidden="true"></span><span id="mode">Loading connection…</span></div>
+    </aside>
+    <main>
+      <header class="page-heading">
+        <p class="location">RetailIQ <span aria-hidden="true">/</span> Workspace</p>
+        <h1>Analysis Assistant</h1>
+        <p>Explore sales, compare segments, and trace the effect of late refunds.</p>
+      </header>
+      <form id="ask-form" class="composer">
+        <label for="question">Your retail question</label>
+        <div class="ask-row">
+          <input id="question" maxlength="1000" placeholder="Which department led gross profit in Queensland?" autocomplete="off">
+          <button type="submit" id="send">Ask RetailIQ <span aria-hidden="true">↗</span></button>
+        </div>
+        <p id="question-help">Loading question mode…</p>
+      </form>
+      <section id="result" class="response" aria-live="polite" aria-busy="true">
+        <p class="loading">Loading the Gold snapshot…</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
