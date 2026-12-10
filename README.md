@@ -40,6 +40,10 @@ The local assistant answers questions against Gold tables, ranks sales segments,
 
 The planning module backtests cumulative sales for a pooled physical-store SKU portfolio, then compares weekly replenishment policies under three explicit inventory scenarios. The `--optimize` experiment uses mixed-integer optimization to select a forecast and safety stock rule for each SKU, then compares those choices with a uniform rule on later data. The `--rolling-optimize` command repeats the comparison on ten historical holdouts. Use `--weekly-budget` to compare purchase allocation rules under a shared weekly cap. See the [planning runbook](docs/planning.md) for the commands, results and assumptions.
 
+## Marketing measurement and causal inference
+
+The marketing module measures promotion economics, quantifies overlap across products, stores, channels and dates, and analyzes randomized offers by assigned unit. It includes a synthetic experiment with known effects and a sample-size calculator. [Marketing measurement runbook](docs/marketing.md)
+
 ## Model evaluation
 
 | Task | Holdout | Model and baseline | Decision |
