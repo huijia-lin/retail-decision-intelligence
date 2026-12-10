@@ -34,7 +34,11 @@ The [Databricks deployment runbook](docs/databricks.md) covers the development b
 
 ## RetailIQ Analysis Assistant
 
-The local assistant answers questions against Gold tables, ranks sales segments, and replays late refunds. Sample questions work without an API key. See the [assistant runbook](docs/assistant.md) for the demo, free-form OpenAI mode, and the 20-question evaluation.
+The local assistant answers questions against Gold tables, ranks sales segments, and replays late refunds. It can also explain weekly purchase simulations from a local report, including fill, cost, and budget compliance. Sample questions work without an API key. See the [assistant runbook](docs/assistant.md) for the demo, free-form OpenAI mode, and the Gold and planning evaluation suites.
+
+## Supply chain planning experiment
+
+The planning module backtests cumulative sales for a pooled physical-store SKU portfolio, then compares weekly replenishment policies under three explicit inventory scenarios. The `--optimize` experiment uses mixed-integer optimization to select a forecast and safety stock rule for each SKU, then compares those choices with a uniform rule on later data. The `--rolling-optimize` command repeats the comparison on ten historical holdouts. Use `--weekly-budget` to compare purchase allocation rules under a shared weekly cap. See the [planning runbook](docs/planning.md) for the commands, results and assumptions.
 
 ## Model evaluation
 
@@ -68,7 +72,29 @@ jupyter lab RetailIQ_Analysis.ipynb
 
 Use `--archive path/to/maycee-retail.zip` in place of `--data` to read an existing ZIP of the original files. For the notebook and tests, set `RETAILIQ_DATA` to a different directory or ZIP. Integration tests use `data/raw` by default and skip if that directory is absent. Reruns write to ignored `artifacts/` paths. The checked-in figures and tables are aggregate results from the verified command-line run. The notebook is distributed with cleared outputs.
 
-Release verification used Python 3.12, PyArrow 26.0.1, pandas 3.0.2, and scikit-learn 1.9.1. The CLI and notebook each produced the same 25 aggregate files. All seven tests passed, including checks of the 13 input hashes, financial reconciliations, and model evaluation.
+The analysis CLI and notebook produce the same 25 aggregate files within a single environment. The published files were generated with Python 3.12, PyArrow 26.0.1, pandas 3.0.2, and scikit-learn 1.9.1. The last digits of numeric exports and the rendered charts can differ across environments. The tests check the 13 input hashes, financial reconciliations, and model evaluation.
+
+### Reproduce the planning and assistant demo
+
+With the pinned data and analysis dependencies in place, run the four planning experiments.
+
+```sh
+python -m retailiq_planning
+python -m retailiq_planning --optimize
+python -m retailiq_planning --rolling-optimize
+python -m retailiq_planning --weekly-budget
+```
+
+The commands create separate report directories under `artifacts/`. Use `--out` with a fresh directory to rerun a report. To evaluate and browse the weekly budget results, install the optional dependencies and build a local Gold snapshot with JDK 21.
+
+```sh
+python -m pip install -r requirements-lakehouse.txt -r requirements-assistant.txt
+python -m retailiq_lakehouse --output artifacts/lakehouse
+python -m retailiq_assistant.evaluate --planning artifacts/planning-weekly-budget
+python -m retailiq_assistant --planning artifacts/planning-weekly-budget
+```
+
+Open [localhost:5050](http://127.0.0.1:5050) and choose a weekly purchase planning sample. The 21-case planning evaluation and sample mode run without an API key. Gold refund evaluation also requires the demo comparison snapshot. [Assistant runbook](docs/assistant.md#run-the-evaluation) · [Lakehouse runbook](docs/lakehouse.md#run)
 
 ## Limitations
 

@@ -9,7 +9,7 @@ let activeRequest;
 const numberFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 0 });
 const moneyFormat = new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const percentFormat = new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 2 });
-const counts = new Set(["orders", "returned_units_delta", "over_return_lines_delta", "total_groups"]);
+const counts = new Set(["budget_pct", "orders", "returned_units_delta", "over_return_lines_delta", "total_groups"]);
 
 function node(tag, content, className) {
   const element = document.createElement(tag);
@@ -99,12 +99,13 @@ function renderEvidence(evidence) {
   const section = node("section", undefined, "evidence");
   const heading = {
     sales_kpis: "Sales metrics", compare_segments: "Segment ranking", refund_impact: "Refund replay evidence",
+    planning_budget: "Weekly purchase simulation evidence",
   }[evidence.tool] || "Query evidence";
   section.append(node("h3", heading));
   const { start, end } = evidence.period;
   const scope = [start + " to " + end, evidence.filters.department, evidence.filters.region].filter(Boolean);
   section.append(node("p", scope.join(" · "), "scope"));
-  if (evidence.summary) {
+  if (evidence.summary && evidence.tool === "refund_impact") {
     section.append(metrics(evidence.summary, {
       total_groups: "Affected sale-day groups", total_refund_delta: "Change in refunds", total_net_sales_delta: "Change in net sales",
     }));
@@ -115,10 +116,20 @@ function renderEvidence(evidence) {
   }
   if (evidence.batch_ids?.length) section.append(node("p", "Batches: " + evidence.batch_ids.join(", "), "note"));
   const links = node("div", undefined, "sources");
-  links.append(node("span", "Source tables"));
-  evidence.sources.forEach(source => links.append(node("code", source.table + " · " + source.snapshot + " v" + source.version)));
+  if (evidence.tool === "planning_budget") {
+    links.append(node("span", "Source files"));
+    evidence.sources.forEach(source => {
+      const file = node("code", source.file + " · " + source.sha256.slice(0, 12));
+      file.title = "SHA-256 " + source.sha256;
+      links.append(file);
+    });
+    section.append(node("p", evidence.sku_count + " SKUs per holdout · Dataset revision " + evidence.revision, "note"));
+  } else {
+    links.append(node("span", "Source tables"));
+    evidence.sources.forEach(source => links.append(node("code", source.table + " · " + source.snapshot + " v" + source.version)));
+    section.append(node("p", "Amounts are in source currency units.", "note"));
+  }
   section.append(links);
-  section.append(node("p", "Amounts are in source currency units.", "note"));
   if (evidence.note) section.append(node("p", evidence.note, "note"));
   return section;
 }
@@ -140,7 +151,7 @@ async function ask(payload) {
   activeRequest = current;
   results.setAttribute("aria-busy", "true");
   send.disabled = true;
-  results.replaceChildren(node("p", "Querying the Gold snapshot…", "loading"));
+  results.replaceChildren(node("p", "Checking the evidence…", "loading"));
   nav.querySelectorAll("button").forEach(button => {
     button.setAttribute("aria-pressed", String(button.dataset.preset === payload.preset));
   });
@@ -169,6 +180,9 @@ async function start() {
   try {
     const meta = await json("/api/config");
     aiEnabled = meta.ai_enabled;
+    if (meta.planning_enabled) {
+      document.querySelector("#assistant-scope").textContent = "Explore sales, trace late refunds, and compare weekly purchase policies.";
+    }
     question.disabled = send.disabled = !aiEnabled;
     document.querySelector("#mode").textContent = aiEnabled ? "AI connected" : "Local sample mode";
     document.querySelector("#data-period").textContent = meta.start + " to " + meta.end;

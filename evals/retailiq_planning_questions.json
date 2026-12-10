@@ -1,0 +1,272 @@
+[
+  {
+    "id": "planning-80-base",
+    "question": "At the 80% weekly purchase cap, compare shortage priority with proportional allocation in the base simulation.",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 80, "scenario": "base"},
+    "row_count": 1,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.0.folds", "equals": 10},
+      {"path": "rows.0.joint_win_folds", "equals": 2},
+      {"path": "rows.0.review_count", "equals": 260},
+      {"path": "rows.0.over_cap_count", "equals": 0},
+      {"path": "rows.0.mean_fill_change_pp", "equals": 1.345629, "tolerance": "0.0001"},
+      {"path": "rows.0.mean_cost_change_pct", "equals": 3.703922, "tolerance": "0.0001"},
+      {"path": "rows.0.pooled_cost_change_pct", "equals": 0.625523, "tolerance": "0.0001"}
+    ]
+  },
+  {
+    "id": "planning-80-lead_delay_7d",
+    "question": "80% 周采购上限下，交期延迟 7 天时缺货优先的满足率和成本表现如何？",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 80, "scenario": "lead_delay_7d"},
+    "row_count": 1,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.0.folds", "equals": 10},
+      {"path": "rows.0.joint_win_folds", "equals": 2},
+      {"path": "rows.0.review_count", "equals": 260},
+      {"path": "rows.0.over_cap_count", "equals": 0},
+      {"path": "rows.0.mean_fill_change_pp", "equals": 0.338223, "tolerance": "0.0001"},
+      {"path": "rows.0.mean_cost_change_pct", "equals": 2.660521, "tolerance": "0.0001"},
+      {"path": "rows.0.pooled_cost_change_pct", "equals": 1.474843, "tolerance": "0.0001"}
+    ]
+  },
+  {
+    "id": "planning-80-demand_up_20pct",
+    "question": "At the 80% cap, what happens to fill and cost when demand rises 20% in the backtest?",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 80, "scenario": "demand_up_20pct"},
+    "row_count": 1,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.0.folds", "equals": 10},
+      {"path": "rows.0.joint_win_folds", "equals": 3},
+      {"path": "rows.0.review_count", "equals": 260},
+      {"path": "rows.0.over_cap_count", "equals": 0},
+      {"path": "rows.0.mean_fill_change_pp", "equals": 1.580998, "tolerance": "0.0001"},
+      {"path": "rows.0.mean_cost_change_pct", "equals": 2.289644, "tolerance": "0.0001"},
+      {"path": "rows.0.pooled_cost_change_pct", "equals": 0.367473, "tolerance": "0.0001"}
+    ]
+  },
+  {
+    "id": "planning-100-base",
+    "question": "历史回测里，100% 周采购预算的基础情景，平均成本和合计成本变化各是多少？",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 100, "scenario": "base"},
+    "row_count": 1,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.0.folds", "equals": 10},
+      {"path": "rows.0.joint_win_folds", "equals": 3},
+      {"path": "rows.0.review_count", "equals": 260},
+      {"path": "rows.0.over_cap_count", "equals": 0},
+      {"path": "rows.0.mean_fill_change_pp", "equals": 0.908055, "tolerance": "0.0001"},
+      {"path": "rows.0.mean_cost_change_pct", "equals": 1.466413, "tolerance": "0.0001"},
+      {"path": "rows.0.pooled_cost_change_pct", "equals": -1.025404, "tolerance": "0.0001"}
+    ]
+  },
+  {
+    "id": "planning-100-lead_delay_7d",
+    "question": "How did shortage priority compare with proportional allocation at the 100% weekly cap with seven extra days of lead time?",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 100, "scenario": "lead_delay_7d"},
+    "row_count": 1,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.0.folds", "equals": 10},
+      {"path": "rows.0.joint_win_folds", "equals": 2},
+      {"path": "rows.0.review_count", "equals": 260},
+      {"path": "rows.0.over_cap_count", "equals": 0},
+      {"path": "rows.0.mean_fill_change_pp", "equals": 0.143776, "tolerance": "0.0001"},
+      {"path": "rows.0.mean_cost_change_pct", "equals": 1.647034, "tolerance": "0.0001"},
+      {"path": "rows.0.pooled_cost_change_pct", "equals": 0.485721, "tolerance": "0.0001"}
+    ]
+  },
+  {
+    "id": "planning-100-demand_up_20pct",
+    "question": "100% 周预算下，需求比基础高 20% 时，两个策略的差异是什么？",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 100, "scenario": "demand_up_20pct"},
+    "row_count": 1,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.0.folds", "equals": 10},
+      {"path": "rows.0.joint_win_folds", "equals": 3},
+      {"path": "rows.0.review_count", "equals": 260},
+      {"path": "rows.0.over_cap_count", "equals": 0},
+      {"path": "rows.0.mean_fill_change_pp", "equals": 0.975152, "tolerance": "0.0001"},
+      {"path": "rows.0.mean_cost_change_pct", "equals": 1.056205, "tolerance": "0.0001"},
+      {"path": "rows.0.pooled_cost_change_pct", "equals": -0.810194, "tolerance": "0.0001"}
+    ]
+  },
+  {
+    "id": "planning-120-base",
+    "question": "In the base case, how often did shortage priority improve both cost and fill at the 120% weekly budget?",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 120, "scenario": "base"},
+    "row_count": 1,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.0.folds", "equals": 10},
+      {"path": "rows.0.joint_win_folds", "equals": 4},
+      {"path": "rows.0.review_count", "equals": 260},
+      {"path": "rows.0.over_cap_count", "equals": 0},
+      {"path": "rows.0.mean_fill_change_pp", "equals": 0.548952, "tolerance": "0.0001"},
+      {"path": "rows.0.mean_cost_change_pct", "equals": -0.773284, "tolerance": "0.0001"},
+      {"path": "rows.0.pooled_cost_change_pct", "equals": -2.145201, "tolerance": "0.0001"}
+    ]
+  },
+  {
+    "id": "planning-120-lead_delay_7d",
+    "question": "In the historical results, did a seven-day delay still favor shortage priority at the 120% cap?",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 120, "scenario": "lead_delay_7d"},
+    "row_count": 1,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.0.folds", "equals": 10},
+      {"path": "rows.0.joint_win_folds", "equals": 1},
+      {"path": "rows.0.review_count", "equals": 260},
+      {"path": "rows.0.over_cap_count", "equals": 0},
+      {"path": "rows.0.mean_fill_change_pp", "equals": 0.011747, "tolerance": "0.0001"},
+      {"path": "rows.0.mean_cost_change_pct", "equals": 0.023008, "tolerance": "0.0001"},
+      {"path": "rows.0.pooled_cost_change_pct", "equals": 0.028645, "tolerance": "0.0001"}
+    ]
+  },
+  {
+    "id": "planning-120-demand_up_20pct",
+    "question": "120% 周采购上限下，历史需求上升 20% 的模拟中，成本和满足率有什么变化？",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 120, "scenario": "demand_up_20pct"},
+    "row_count": 1,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.0.folds", "equals": 10},
+      {"path": "rows.0.joint_win_folds", "equals": 4},
+      {"path": "rows.0.review_count", "equals": 260},
+      {"path": "rows.0.over_cap_count", "equals": 0},
+      {"path": "rows.0.mean_fill_change_pp", "equals": 0.694547, "tolerance": "0.0001"},
+      {"path": "rows.0.mean_cost_change_pct", "equals": -0.681887, "tolerance": "0.0001"},
+      {"path": "rows.0.pooled_cost_change_pct", "equals": -1.79015, "tolerance": "0.0001"}
+    ]
+  },
+  {
+    "id": "planning-all",
+    "question": "Show all budgets across all scenarios in the historical weekly purchase simulation.",
+    "tool": "planning_budget",
+    "arguments": {},
+    "row_count": 9,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.8.review_count", "equals": 260},
+      {"path": "rows.8.over_cap_count", "equals": 0}
+    ]
+  },
+  {
+    "id": "planning-one-tier-all",
+    "question": "Show all scenarios at the 80% weekly purchase cap in the historical simulation.",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 80},
+    "row_count": 3,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.2.review_count", "equals": 260},
+      {"path": "rows.2.over_cap_count", "equals": 0}
+    ]
+  },
+  {
+    "id": "planning-all-tiers-base",
+    "question": "Compare all weekly purchase caps under the base demand scenario in the backtest.",
+    "tool": "planning_budget",
+    "arguments": {"scenario": "base"},
+    "row_count": 3,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.2.review_count", "equals": 260},
+      {"path": "rows.2.over_cap_count", "equals": 0}
+    ]
+  },
+  {
+    "id": "planning-exact-coverage",
+    "question": "For 2017-07-03 through 2019-12-29, show the base simulation at the 80% weekly purchasing cap.",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 80, "scenario": "base", "start": "2017-07-03", "end": "2019-12-29"},
+    "row_count": 1,
+    "checks": [
+      {"path": "period.start", "equals": "2017-07-03"},
+      {"path": "period.end", "equals": "2019-12-29"},
+      {"path": "rows.0.review_count", "equals": 260},
+      {"path": "rows.0.over_cap_count", "equals": 0}
+    ]
+  },
+  {
+    "id": "planning-unsupported-tier",
+    "question": "Give me the historical base simulation for the 70% weekly purchase cap.",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 70, "scenario": "base"},
+    "error": "Choose a weekly budget"
+  },
+  {
+    "id": "planning-unsupported-scenario",
+    "question": "Show the historical 80% cap simulation with a 50% demand increase.",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 80, "scenario": "demand_up_50pct"},
+    "error": "Choose base demand"
+  },
+  {
+    "id": "planning-dates-inside",
+    "question": "For 2019-01-01 through 2019-12-29 only, compare weekly procurement allocation at the 80% cap under the base simulation.",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 80, "scenario": "base", "start": "2019-01-01", "end": "2019-12-29"},
+    "error": "Date subsets are unavailable"
+  },
+  {
+    "id": "planning-dates-outside",
+    "question": "What were the historical weekly purchase-cap simulation results in 2025 at 100%?",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 100, "scenario": "base", "start": "2025-01-01", "end": "2025-12-31"},
+    "error": "Date subsets are unavailable"
+  },
+  {
+    "id": "planning-sku",
+    "question": "Show the historical portfolio simulation at 80%, filtered to SKU SKU-001 only.",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 80, "scenario": "base", "sku": "SKU-001"},
+    "error": "SKU and region filters are unavailable"
+  },
+  {
+    "id": "planning-region",
+    "question": "Show the historical weekly cap simulation at 80% for Queensland stores only.",
+    "tool": "planning_budget",
+    "arguments": {"budget_pct": 80, "scenario": "base", "region": "QLD"},
+    "error": "SKU and region filters are unavailable"
+  },
+  {
+    "id": "planning-live",
+    "question": "How much of our weekly procurement budget is left today?",
+    "tool": "planning_budget",
+    "arguments": {"live": true},
+    "error": "Live inventory and purchase execution are unavailable"
+  },
+  {
+    "id": "planning-purchase",
+    "question": "Place a purchase order now for 100 units of SKU SKU-001.",
+    "tool": "planning_budget",
+    "arguments": {"live": true, "sku": "SKU-001"},
+    "error": "Live inventory and purchase execution are unavailable"
+  }
+]

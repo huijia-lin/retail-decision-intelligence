@@ -7,10 +7,11 @@ from pathlib import Path
 from flask import Flask, jsonify, request
 
 from .agent import AssistantUnavailable, RetailAssistant
+from .planning import PlanningQueries, TOOL_NAME, planning_answer
 from .queries import GoldQueries, METRICS, QueryError
 
 
-def presets(queries):
+def presets(queries, planning=None):
     year = str(queries.last.year)
     start, end = str(queries.first), str(queries.last)
     year_start = max(f"{year}-01-01", start)
@@ -36,10 +37,24 @@ def presets(queries):
             "question": "Which original sale dates changed after the refund batch?",
             "tool": "refund_impact", "args": {"start": start, "end": end},
         }
+    if planning:
+        tier = min(planning.tiers)
+        options["planning"] = {
+            "label": f"Compare allocation at the {tier}% cap", "category": "Weekly purchase planning",
+            "question": f"At the {tier}% weekly cap, how did shortage priority compare with proportional allocation?",
+            "tool": TOOL_NAME, "args": {"budget_pct": tier, "scenario": "base"},
+        }
+        options["planning_stress"] = {
+            "label": f"Test a seven-day supplier delay at {tier}%", "category": "Weekly purchase planning",
+            "question": f"What happened with a seven-day lead delay at the {tier}% weekly purchase cap?",
+            "tool": TOOL_NAME, "args": {"budget_pct": tier, "scenario": "lead_delay_7d"},
+        }
     return options
 
 
 def demo_answer(result):
+    if result["tool"] == TOOL_NAME:
+        return planning_answer(result)
     rows = result["rows"]
     if not rows:
         return "No matching changes were found for this period." if result["tool"] == "refund_impact" else "No matching sales were found."
@@ -63,7 +78,7 @@ def create_app(queries, assistant=None):
     app.config.update(MAX_CONTENT_LENGTH=8192, TRUSTED_HOSTS=["127.0.0.1", "localhost"])
     app.json.sort_keys = False
     assistant = assistant or RetailAssistant.from_environment(queries)
-    options = presets(queries)
+    options = presets(queries, assistant.planning)
 
     @app.get("/")
     def index():
@@ -75,6 +90,7 @@ def create_app(queries, assistant=None):
             "start": str(queries.first), "end": str(queries.last),
             "revision": queries.base.lineage["source"]["revision"],
             "ai_enabled": assistant.client is not None,
+            "planning_enabled": assistant.planning is not None,
             "presets": [{"id": key, **{field: value for field, value in option.items() if field in ("label", "category", "question")}}
                         for key, option in options.items()],
         })
@@ -88,7 +104,7 @@ def create_app(queries, assistant=None):
         if isinstance(option_id, str) and option_id in options:
             option = options[option_id]
             try:
-                result = queries.run(option["tool"], option["args"])
+                result = assistant.run_tool(option["tool"], option["args"])
             except QueryError as error:
                 return jsonify(error=str(error)), 422
             return jsonify(question=option["question"], answer=demo_answer(result), evidence=[result], mode="sample")
@@ -108,11 +124,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, default=Path("artifacts/lakehouse"))
     parser.add_argument("--comparison", type=Path, help="Successor snapshot with a new return batch")
+    parser.add_argument("--planning", type=Path, help="Weekly purchase simulation report directory")
     parser.add_argument("--port", type=int, default=5050)
     args = parser.parse_args()
     if not (args.snapshot / "lineage.json").is_file():
         parser.error("Build a Gold snapshot first. See docs/assistant.md.")
-    app = create_app(GoldQueries(args.snapshot, args.comparison))
+    queries = GoldQueries(args.snapshot, args.comparison)
+    try:
+        planning = PlanningQueries(args.planning, queries.base.lineage["source"]["revision"]) if args.planning else None
+    except ValueError as error:
+        parser.error(str(error))
+    app = create_app(queries, RetailAssistant.from_environment(queries, planning=planning))
     app.run(host="127.0.0.1", port=args.port, debug=False)
 
 
